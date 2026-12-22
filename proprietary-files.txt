@@ -39,8 +39,8 @@ odm/lib64/libtfa98xx.so
 # Audio configs
 odm/etc/audio/OcaiConfig.xml
 odm/etc/mixer_paths.xml:vendor/etc/audio/sku_canoe/mixer_paths_canoe_mtp.xml;TRYSRCFIRST
-odm/etc/resourcemanager.xml
-odm/etc/usecaseKvManager.xml
+odm/etc/resourcemanager.xml:vendor/etc/audio/sku_canoe/resourcemanager_canoe_mtp.xml;TRYSRCFIRST
+odm/etc/usecaseKvManager.xml:vendor/etc/usecaseKvManager.xml;TRYSRCFIRST
 
 # Audio firmware
 odm/firmware/tfa98xx.cnt
