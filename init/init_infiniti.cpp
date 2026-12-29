@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include <android-base/logging.h>
 #include <sys/system_properties.h>
+#include <unistd.h>
 #include <string>
 
 namespace {
@@ -22,6 +23,11 @@ constexpr Property kProperties[] = {
     {"ro.boot.vbmeta.digest", "faa5ce9281de83d7ffdf094cee3884701965b738855917908c31dee067d9ea2e"},
 };
 
+// Recovery and fastbootd gate flashing and adb on an orange verified boot state.
+constexpr Property kRecoveryProperties[] = {
+    {"ro.boot.verifiedbootstate", "orange"},
+};
+
 void Override(const Property& property) {
     const auto* existing = __system_property_find(property.name);
     const auto length = std::char_traits<char>::length(property.value);
@@ -36,4 +42,7 @@ void Override(const Property& property) {
 // Use the standard device init hook to override existing read-only properties.
 void vendor_load_properties() {
     for (const auto& property : kProperties) Override(property);
+    if (access("/system/bin/recovery", F_OK) == 0) {
+        for (const auto& property : kRecoveryProperties) Override(property);
+    }
 }
