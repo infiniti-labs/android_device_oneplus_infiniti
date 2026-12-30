@@ -43,6 +43,10 @@ PRODUCT_PACKAGES += \
     android.hardware.security.keymint3-service.strongbox.nxp \
     android.hardware.weaver2-service.nxp
 
+# LibrePods
+PRODUCT_PACKAGES += \
+    LibrePods
+
 # LiveDisplay
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_SE,false)
 
